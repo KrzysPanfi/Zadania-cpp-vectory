@@ -1,7 +1,27 @@
+#include <algorithm>
 #include <iostream>
 #include  <vector>
 
 
+std::vector<int>modify(std::vector<int>vector,std::string command) {
+    std::vector <int> result=vector;
+    if (command=="append"){
+        result.push_back(18);
+    }
+    else if (command=="truncate") {
+        if (result.size()>2) {
+            result.pop_back();
+            result.erase(vector.begin());
+
+        }
+
+    }
+   else if (command=="reverse") {
+    std::ranges::reverse_copy(vector,result.begin());
+   }
+
+    return result;
+}
 
 int max_nested_parentheses_depth(std::string word) {
     auto nested_parentheses = std::vector<char>();
