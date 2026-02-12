@@ -43,7 +43,7 @@ int max_nested_parentheses_depth(const std::string& word) {
 
 bool correctparenthesses(const std::string& word) {
     auto nested_parentheses = std::vector<char>();
-    auto chr=' ';
+    char chr;
     for (auto c : word) {
         if (c == '('|| c=='{' || c=='[' || c=='<' ) {
 
@@ -171,6 +171,15 @@ int count_chars(const std::vector<char>&arr,auto chr) {
     }
     return count;
 }
+
+int dotproduct(const std::vector <int>& vector1,const std::vector<int>&vector2) {
+    int result = 0;
+    for (int i=0 ; i<vector1.size() ; i++) {
+        result += vector1[i]*vector2[i];
+    }
+    return result;
+}
+
 // TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 int main() {
     // TIP Press <shortcut actionId="RenameElement"/> when your caret is at the <b>lang</b> variable name to see how CLion can help you rename it.
@@ -193,7 +202,9 @@ int main() {
     box_print(words);
     std::cout << max_nested_parentheses_depth("(()(()))") << std::endl;
     std::cout << correctparenthesses("<({})>") << std::endl;
-
+    auto vec1=std::vector<int>({2,2});
+    auto vec2=std::vector<int>({3,4});
+    std::cout << dotproduct(vec1,vec2) << std::endl;
     return 0;
     // TIP See CLion help at <a href="https://www.jetbrains.com/help/clion/">jetbrains.com/help/clion/</a>. Also, you can try interactive lessons for CLion by selecting 'Help | Learn IDE Features' from the main menu.
 }
