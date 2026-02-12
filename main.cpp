@@ -3,7 +3,7 @@
 #include  <vector>
 
 
-std::vector<int>modify(std::vector<int>vector,std::string command) {
+std::vector<int>modify(std::vector<int>vector,const std::string& command) {
     std::vector <int> result=vector;
     if (command=="append"){
         result.push_back(18);
@@ -11,10 +11,9 @@ std::vector<int>modify(std::vector<int>vector,std::string command) {
     else if (command=="truncate") {
         if (result.size()>2) {
             result.pop_back();
-            result.erase(vector.begin());
+            result.erase(result.begin());
 
         }
-
     }
    else if (command=="reverse") {
     std::ranges::reverse_copy(vector,result.begin());
@@ -23,7 +22,7 @@ std::vector<int>modify(std::vector<int>vector,std::string command) {
     return result;
 }
 
-int max_nested_parentheses_depth(std::string word) {
+int max_nested_parentheses_depth(const std::string& word) {
     auto nested_parentheses = std::vector<char>();
     int count = 0;
     int max_depth = 0;
@@ -42,7 +41,7 @@ int max_nested_parentheses_depth(std::string word) {
     return max_depth;
 }
 
-bool correctparenthesses(std::string word) {
+bool correctparenthesses(const std::string& word) {
     auto nested_parentheses = std::vector<char>();
     auto chr=' ';
     for (auto c : word) {
@@ -178,9 +177,13 @@ int main() {
     auto number_array = std::vector<int>({1, 2, 3, 4, 5, 6, 7, 8, 9, 10});
     number_array.push_back(11);
     number_array.push_back(1222);
-    number_array.erase(number_array.begin());
-    number_array.insert(number_array.begin()+1,1888);
-   // print_array(number_array);
+    //number_array.erase(number_array.begin());
+    //number_array.insert(number_array.begin()+1,1888);
+    auto arr=std::vector<int>({1});
+    auto vector1=modify(arr,"truncate");
+
+    print_array(vector1);
+    //print_array(number_array);
     auto char_array = std::vector<char>({'a','b','a'});
     std::cout << count_chars(char_array,'a') << std::endl;
     std::cout << count_chars("AKAA",'A') << std::endl;
@@ -188,9 +191,9 @@ int main() {
         "Hello", "ALO", "in", "quite", "a", "wideeeeeeee", "frame"
     };
     box_print(words);
-   std::cout << max_nested_parentheses_depth("(()(()))") << std::endl;
+    std::cout << max_nested_parentheses_depth("(()(()))") << std::endl;
     std::cout << correctparenthesses("<({})>") << std::endl;
-//test1
+
     return 0;
     // TIP See CLion help at <a href="https://www.jetbrains.com/help/clion/">jetbrains.com/help/clion/</a>. Also, you can try interactive lessons for CLion by selecting 'Help | Learn IDE Features' from the main menu.
 }
