@@ -1,0 +1,176 @@
+#include <iostream>
+#include  <vector>
+
+
+
+int max_nested_parentheses_depth(std::string word) {
+    auto nested_parentheses = std::vector<char>();
+    int count = 0;
+    int max_depth = 0;
+    for (auto c : word) {
+        if (c == '(' ) {
+            count++;
+            if (count > max_depth) {
+                max_depth = count;
+            }
+        }
+        else if (c == ')') {
+
+            count--;
+        }
+    }
+    return max_depth;
+}
+
+bool correctparenthesses(std::string word) {
+    auto nested_parentheses = std::vector<char>();
+    auto chr=' ';
+    for (auto c : word) {
+        if (c == '('|| c=='{' || c=='[' || c=='<' ) {
+
+            nested_parentheses.push_back(c);
+        }
+
+        else if (c == ')') {
+            if (nested_parentheses.empty()) {
+                return false;
+            }
+            chr=nested_parentheses.back();
+            if (chr=='(' ) {
+                nested_parentheses.pop_back();
+            }
+            else {
+                return false;
+            }
+        }
+
+
+        else if (c == '}') {
+            if (nested_parentheses.empty()) {
+                return false;
+            }
+            chr=nested_parentheses.back();
+            if (chr=='{' ) {
+                nested_parentheses.pop_back();
+            }
+            else {
+                return false;
+            }
+        }
+
+
+
+        else if (c == ']') {
+            if (nested_parentheses.empty()) {
+                return false;
+            }
+            chr=nested_parentheses.back();
+            if (chr=='[' ) {
+                nested_parentheses.pop_back();
+            }
+            else {
+                return false;
+            }
+        }
+        else if (c == '>') {
+            if (nested_parentheses.empty()) {
+                return false;
+            }
+            chr=nested_parentheses.back();
+            if (chr=='<' ) {
+                nested_parentheses.pop_back();
+            }
+            else {
+                return false;
+            }
+        }
+    }
+    if (nested_parentheses.empty()) {
+        return true;
+    }
+    return false;
+}
+
+
+
+
+void box_print(const std::vector<std::string>& words) {
+    if (words.empty()) return;
+
+
+    size_t max_length = 0;
+    for (const auto& word : words) {
+        if (word.length() > max_length) {
+            max_length = word.length();
+        }
+    }
+
+
+    size_t frame_width = max_length + 2;
+
+
+    std::cout << std::string(frame_width, '*') << std::endl;
+
+
+    for (const auto& word : words) {
+        std::cout << "*" << word;
+
+
+        size_t spaces_to_add = max_length - word.length();
+        std::cout << std::string(spaces_to_add, ' ') << "*" << std::endl;
+    }
+
+
+    std::cout << std::string(frame_width, '*') << std::endl;
+}
+
+void print_array(const std::vector<int>& arr) {
+    for (auto i :arr) {
+        std::cout << i << std::endl;
+    }
+}
+
+
+int count_chars(const std::string& str,auto chr) {
+    int count = 0;
+    for (auto i :str) {
+        if (chr == i) {
+            count++;
+        }
+
+    }
+    return count;
+}
+
+int count_chars(const std::vector<char>&arr,auto chr) {
+    int count = 0;
+    for (auto i :arr) {
+        if (chr == i) {
+            count++;
+        }
+
+    }
+    return count;
+}
+// TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+int main() {
+    // TIP Press <shortcut actionId="RenameElement"/> when your caret is at the <b>lang</b> variable name to see how CLion can help you rename it.
+    auto number_array = std::vector<int>({1, 2, 3, 4, 5, 6, 7, 8, 9, 10});
+    number_array.push_back(11);
+    number_array.push_back(1222);
+    number_array.erase(number_array.begin());
+    number_array.insert(number_array.begin()+1,1888);
+   // print_array(number_array);
+    auto char_array = std::vector<char>({'a','b','a'});
+    std::cout << count_chars(char_array,'a') << std::endl;
+    std::cout << count_chars("AKAA",'A') << std::endl;
+    auto words = std::vector<std::string>{
+        "Hello", "ALO", "in", "quite", "a", "wideeeeeeee", "frame"
+    };
+    box_print(words);
+   std::cout << max_nested_parentheses_depth("(()(()))") << std::endl;
+    std::cout << correctparenthesses("<({})>") << std::endl;
+//test1
+    return 0;
+    // TIP See CLion help at <a href="https://www.jetbrains.com/help/clion/">jetbrains.com/help/clion/</a>. Also, you can try interactive lessons for CLion by selecting 'Help | Learn IDE Features' from the main menu.
+}
